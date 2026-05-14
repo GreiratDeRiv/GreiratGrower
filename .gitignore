@@ -1,0 +1,18 @@
+# Sauvegardes
+*.zip
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/settings.json
+*.suo
+*.user
+
+# Ne pas versionner les icônes générées (légères, regénérables)
+# icon-192.png
+# icon-512.png
+# apple-touch-icon.png

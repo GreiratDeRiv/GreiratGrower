@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Installer GrowMaster</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080d08; --surface: #0f1a0f; --card: #162016; --card2: #1a2a1a;
+      --border: #2a422a; --primary: #4caf50; --primary-light: #81c784;
+      --text: #e8f5e9; --text-muted: #7cb87c; --text-dim: #4a764a;
+    }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; min-height: 100vh; }
+    .hero { background: linear-gradient(180deg, #0f2a0f 0%, var(--bg) 100%); padding: 48px 20px 32px; text-align: center; }
+    .hero-icon { font-size: 5rem; margin-bottom: 16px; display: block; }
+    .hero-title { font-size: 2rem; font-weight: 800; color: var(--primary-light); margin-bottom: 8px; }
+    .hero-sub { font-size: 1rem; color: var(--text-muted); max-width: 360px; margin: 0 auto; line-height: 1.6; }
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 20px; max-width: 600px; margin: 0 auto; }
+    .feature { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .feature-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .feature-name { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+    .feature-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; }
+    .install-section { padding: 20px; max-width: 600px; margin: 0 auto; }
+    .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; color: var(--primary-light); }
+    .tab-bar { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .tab { padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; background: var(--card); color: var(--text-muted); transition: all 0.2s; }
+    .tab.active { background: rgba(76,175,80,0.15); color: var(--primary-light); border: 1px solid rgba(76,175,80,0.4); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .step { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+    .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #000; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-content { flex: 1; }
+    .step-title { font-size: 0.92rem; font-weight: 600; margin-bottom: 4px; }
+    .step-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .step-img { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 8px; font-size: 0.78rem; color: var(--text-dim); text-align: center; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; background: rgba(76,175,80,0.15); color: var(--primary-light); border: 1px solid rgba(76,175,80,0.3); }
+    .cta { background: var(--primary); color: #000; border: none; border-radius: 12px; padding: 16px 32px; font-size: 1rem; font-weight: 800; width: 100%; cursor: pointer; margin: 16px 0; transition: opacity 0.2s; }
+    .cta:hover { opacity: 0.9; }
+    .note { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-top: 12px; }
+    .note strong { color: var(--primary-light); }
+    .divider { height: 1px; background: var(--border); margin: 24px 0; }
+    .share-url { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; word-break: break-all; font-size: 0.85rem; }
+    .url-text { flex: 1; color: var(--primary-light); font-family: monospace; }
+    .copy-btn { background: var(--primary); color: #000; border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    footer { text-align: center; padding: 24px; color: var(--text-dim); font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <span class="hero-icon">🌿</span>
+    <div class="hero-title">GrowMaster</div>
+    <div class="hero-sub">L'app de gestion de culture intérieure. Scanner IA, agenda de phases, dosages engrais, bibliothèque.</div>
+  </div>
+
+  <!-- Features grid -->
+  <div class="features">
+    <div class="feature"><div class="feature-icon">🔬</div><div class="feature-name">Scanner IA</div><div class="feature-desc">Photo de ta plante → diagnostic instantané des carences et maladies</div></div>
+    <div class="feature"><div class="feature-icon">📅</div><div class="feature-name">Agenda</div><div class="feature-desc">Timeline complète du cycle + tâches générées automatiquement</div></div>
+    <div class="feature"><div class="feature-icon">🧪</div><div class="feature-name">Engrais</div><div class="feature-desc">BioBizz, CANNA, Advanced Nutrients, Plagron, Hesi — doses par phase</div></div>
+    <div class="feature"><div class="feature-icon">📈</div><div class="feature-name">pH / EC / VPD</div><div class="feature-desc">Logger et visualiser tous tes paramètres avec calcul VPD intégré</div></div>
+    <div class="feature"><div class="feature-icon">📚</div><div class="feature-name">Bibliothèque</div><div class="feature-desc">15 fiches : carences N/P/K, botrytis, oïdium, araignées, thrips...</div></div>
+    <div class="feature"><div class="feature-icon">📴</div><div class="feature-name">100% Offline</div><div class="feature-desc">Fonctionne sans internet une fois installée. Données sur ton appareil.</div></div>
+  </div>
+
+  <div class="install-section">
+    <div class="divider"></div>
+    <div class="section-title">📲 Comment installer</div>
+
+    <div class="tab-bar">
+      <button class="tab active" onclick="showTab('android')">🤖 Android</button>
+      <button class="tab" onclick="showTab('ios')">🍎 iPhone / iPad</button>
+      <button class="tab" onclick="showTab('desktop')">💻 PC / Mac</button>
+    </div>
+
+    <!-- Android -->
+    <div class="tab-content active" id="tab-android">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Ouvre l'app dans Chrome</div>
+          <div class="step-desc">Assure-toi d'utiliser Google Chrome (pas Firefox ou Samsung Browser)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Bannière d'installation automatique</div>
+          <div class="step-desc">Une bannière "Installer GrowMaster" apparaît en bas de l'écran après quelques secondes. Appuie sur <strong>Installer</strong>.</div>
+          <div class="step-img">💡 Si la bannière n'apparaît pas → menu Chrome (⋮) → "Ajouter à l'écran d'accueil"</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Confirme l'installation</div>
+          <div class="step-desc">Appuie sur "Installer" dans la fenêtre de confirmation. L'icône GrowMaster apparaît sur ton écran d'accueil.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Lance depuis l'écran d'accueil</div>
+          <div class="step-desc">L'app s'ouvre en plein écran, sans barre d'adresse, comme une vraie app native. ✅</div>
+        </div>
+      </div>
+      <div class="note">🔋 <strong>Astuce :</strong> Ouvre l'app une fois en Wi-Fi pour qu'elle se mette en cache. Ensuite elle marche <strong>sans internet</strong>.</div>
+    </div>
+
+    <!-- iOS -->
+    <div class="tab-content" id="tab-ios">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Ouvre l'app dans Safari</div>
+          <div class="step-desc">⚠️ Obligatoirement Safari — Chrome iOS ne supporte pas l'installation PWA</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Appuie sur le bouton Partager</div>
+          <div class="step-desc">Le bouton <strong>⬆️</strong> se trouve en bas de Safari (iPhone) ou en haut (iPad)</div>
+          <div class="step-img">⬆️ Barre du bas Safari → icône carrée avec flèche vers le haut</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Sur l'écran d'accueil</div>
+          <div class="step-desc">Fais défiler et appuie sur <strong>"Sur l'écran d'accueil"</strong> (icône avec un +)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Appuie sur Ajouter</div>
+          <div class="step-desc">Confirme avec le bouton <strong>Ajouter</strong> en haut à droite. L'icône apparaît sur ton écran d'accueil.</div>
+        </div>
+      </div>
+      <div class="note">🍎 <strong>iOS 16.4+ :</strong> L'app supporte les notifications push. iOS 15 et inférieur : tout fonctionne sauf les notifications.</div>
+    </div>
+
+    <!-- Desktop -->
+    <div class="tab-content" id="tab-desktop">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Ouvre dans Chrome ou Edge</div>
+          <div class="step-desc">Colle l'URL de l'app dans Chrome ou Microsoft Edge</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Icône d'installation dans la barre d'adresse</div>
+          <div class="step-desc">Une icône <strong>⊕</strong> apparaît à droite de la barre d'adresse. Clique dessus.</div>
+          <div class="step-img">Ou : menu Chrome (⋮) → "Installer GrowMaster..."</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Confirme et installe</div>
+          <div class="step-desc">L'app s'ouvre dans sa propre fenêtre, sans Chrome. Elle apparaît dans le menu Démarrer / Applications.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CTA -->
+    <button class="cta" onclick="window.location.href='./index.html'">🚀 Lancer GrowMaster</button>
+
+    <!-- Share URL -->
+    <div id="share-section" style="display:none">
+      <div class="section-title" style="margin-top:8px">🔗 Partager l'app</div>
+      <div class="share-url">
+        <span class="url-text" id="app-url"></span>
+        <button class="copy-btn" onclick="copyUrl()">Copier</button>
+      </div>
+    </div>
+
+    <div class="note">
+      🔒 <strong>Vie privée :</strong> Toutes tes données restent sur ton appareil. Aucun compte requis. Aucune donnée envoyée sur internet (sauf si tu utilises l'analyse IA avec ta propre clé API).
+    </div>
+  </div>
+
+  <footer>GrowMaster v1.0 · Fait avec 🌿 · Données locales uniquement</footer>
+
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['android','ios','desktop'][i] === id));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+    }
+
+    // Show share URL if hosted (not file://)
+    if (location.protocol !== 'file:') {
+      const shareSection = document.getElementById('share-section');
+      const urlEl = document.getElementById('app-url');
+      const baseUrl = location.href.replace('installer.html', 'index.html');
+      urlEl.textContent = baseUrl;
+      shareSection.style.display = 'block';
+    }
+
+    function copyUrl() {
+      const url = document.getElementById('app-url').textContent;
+      navigator.clipboard.writeText(url).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = '✓ Copié !';
+        setTimeout(() => btn.textContent = 'Copier', 2000);
+      });
+    }
+
+    // Auto-detect mobile OS and show correct tab
+    const ua = navigator.userAgent;
+    if (/iPad|iPhone|iPod/.test(ua)) showTab('ios');
+    else if (/Android/.test(ua)) showTab('android');
+  </script>
+</body>
+</html>

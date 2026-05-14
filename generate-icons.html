@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head><title>Générer les icônes GrowMaster</title>
+<style>
+  body { font-family: sans-serif; background:#0a0f0a; color:#e8f5e9; padding:24px; }
+  button { background:#4caf50; color:#000; border:none; padding:12px 24px; border-radius:8px; font-size:1rem; font-weight:700; cursor:pointer; margin:8px; }
+  canvas { display:none; }
+  .status { margin-top:16px; color:#81c784; }
+  a { color:#4caf50; }
+  .step { background:#162016; border:1px solid #2a422a; border-radius:12px; padding:16px; margin-bottom:12px; }
+</style>
+</head>
+<body>
+<h2>🌿 Générateur d'icônes GrowMaster</h2>
+
+<div class="step">
+  <p>Clique sur chaque bouton pour télécharger les icônes, puis place-les dans le dossier <strong>Grower/</strong></p>
+  <canvas id="c192" width="192" height="192"></canvas>
+  <canvas id="c512" width="512" height="512"></canvas>
+  <canvas id="c180" width="180" height="180"></canvas>
+  <button onclick="generateAll()">⬇️ Générer et télécharger toutes les icônes</button>
+  <div class="status" id="status"></div>
+</div>
+
+<div class="step">
+  <h3>Ensuite :</h3>
+  <ol style="line-height:2">
+    <li>Place les 3 fichiers PNG téléchargés dans le dossier <strong>Grower/</strong></li>
+    <li>Va sur <a href="https://app.netlify.com/drop" target="_blank">app.netlify.com/drop</a></li>
+    <li>Glisse-dépose le dossier <strong>Grower</strong> entier</li>
+    <li>Copie l'URL générée et partage-la !</li>
+  </ol>
+</div>
+
+<script>
+function drawIcon(canvas, size) {
+  const ctx = canvas.getContext('2d');
+  const s = size;
+
+  // Background
+  ctx.fillStyle = '#0a1a0a';
+  roundRect(ctx, 0, 0, s, s, s * 0.22);
+  ctx.fill();
+
+  // Outer glow ring
+  ctx.strokeStyle = '#2d5a2d';
+  ctx.lineWidth = s * 0.004;
+  ctx.beginPath();
+  ctx.arc(s/2, s/2, s * 0.43, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Stem
+  ctx.fillStyle = '#4caf50';
+  roundRectFill(ctx, s*0.485, s*0.565, s*0.03, s*0.196, s*0.015);
+
+  // Main leaf
+  ctx.save();
+  ctx.translate(s/2, s*0.43);
+  ctx.rotate(-0.09);
+  ctx.fillStyle = '#2e7d32';
+  ctx.beginPath();
+  ctx.ellipse(0, 0, s*0.176, s*0.215, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Leaf highlight
+  ctx.fillStyle = '#388e3c';
+  ctx.beginPath();
+  ctx.ellipse(-s*0.02, -s*0.04, s*0.1, s*0.148, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Shine
+  ctx.fillStyle = 'rgba(67,160,71,0.35)';
+  ctx.beginPath();
+  ctx.ellipse(-s*0.04, -s*0.1, s*0.044, s*0.075, -0.17, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Central vein
+  ctx.strokeStyle = '#1b5e20';
+  ctx.lineWidth = s * 0.008;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(s/2, s*0.625);
+  ctx.lineTo(s/2, s*0.254);
+  ctx.stroke();
+
+  // Side veins
+  ctx.lineWidth = s * 0.005;
+  const veins = [
+    [s/2, s*0.39,  s*0.37, s*0.332],
+    [s/2, s*0.449, s*0.352, s*0.41],
+    [s/2, s*0.508, s*0.371, s*0.488],
+    [s/2, s*0.39,  s*0.625, s*0.342],
+    [s/2, s*0.449, s*0.641, s*0.42],
+    [s/2, s*0.508, s*0.621, s*0.498],
+  ];
+  veins.forEach(([x1,y1,x2,y2]) => {
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  });
+
+  // Small + badge
+  ctx.fillStyle = '#1b5e20';
+  ctx.beginPath();
+  ctx.arc(s*0.695, s*0.695, s*0.055, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#81c784';
+  ctx.font = `bold ${s*0.065}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('+', s*0.695, s*0.698);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y); ctx.arcTo(x+w, y, x+w, y+r, r);
+  ctx.lineTo(x+w, y+h-r); ctx.arcTo(x+w, y+h, x+w-r, y+h, r);
+  ctx.lineTo(x+r, y+h); ctx.arcTo(x, y+h, x, y+h-r, r);
+  ctx.lineTo(x, y+r); ctx.arcTo(x, y, x+r, y, r);
+  ctx.closePath();
+}
+
+function roundRectFill(ctx, x, y, w, h, r) {
+  roundRect(ctx, x, y, w, h, r);
+  ctx.fill();
+}
+
+function download(canvas, filename) {
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+
+function generateAll() {
+  const sizes = [{id:'c192',size:192,name:'icon-192.png'},{id:'c512',size:512,name:'icon-512.png'},{id:'c180',size:180,name:'apple-touch-icon.png'}];
+  sizes.forEach(({id,size,name}) => {
+    const c = document.getElementById(id);
+    drawIcon(c, size);
+    setTimeout(() => download(c, name), 100);
+  });
+  document.getElementById('status').textContent = '✓ 3 icônes téléchargées ! Place-les dans le dossier Grower/';
+}
+</script>
+</body>
+</html>

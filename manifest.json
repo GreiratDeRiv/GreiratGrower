@@ -1,0 +1,74 @@
+{
+  "name": "GrowMaster – Cultivation Pro",
+  "short_name": "GrowMaster",
+  "description": "Scanner IA, agenda de culture, dosages engrais, paramètres pH/EC. Cannabis CBD, fleurs, plantes exotiques.",
+  "start_url": "./index.html",
+  "id": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0a0f0a",
+  "theme_color": "#0a0f0a",
+  "orientation": "portrait-primary",
+  "lang": "fr",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tableau de bord GrowMaster"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scanner IA",
+      "short_name": "Scanner",
+      "description": "Scanner une plante",
+      "url": "./index.html#scanner",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Logger mesures",
+      "short_name": "Mesures",
+      "description": "Enregistrer pH, EC, température",
+      "url": "./index.html#parameters",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Calculateur Engrais",
+      "short_name": "Engrais",
+      "description": "Calculer les dosages",
+      "url": "./index.html#nutrients",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

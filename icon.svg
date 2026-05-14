@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="#0a1a0a"/>
+  <!-- Outer glow ring -->
+  <circle cx="256" cy="256" r="220" fill="none" stroke="#2d5a2d" stroke-width="2"/>
+  <!-- Stem -->
+  <rect x="248" y="290" width="16" height="100" rx="8" fill="#4caf50"/>
+  <!-- Main leaf body -->
+  <ellipse cx="256" cy="220" rx="90" ry="110" fill="#2e7d32" transform="rotate(-5 256 220)"/>
+  <!-- Leaf highlight -->
+  <ellipse cx="245" cy="200" rx="50" ry="75" fill="#388e3c" transform="rotate(-5 245 200)"/>
+  <!-- Central vein -->
+  <line x1="256" y1="320" x2="256" y2="130" stroke="#1b5e20" stroke-width="4" stroke-linecap="round"/>
+  <!-- Side veins left -->
+  <line x1="256" y1="200" x2="190" y2="170" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="256" y1="230" x2="180" y2="210" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="256" y1="260" x2="190" y2="250" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Side veins right -->
+  <line x1="256" y1="200" x2="320" y2="175" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="256" y1="230" x2="328" y2="215" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="256" y1="260" x2="318" y2="255" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Leaf shine -->
+  <ellipse cx="235" cy="175" rx="22" ry="38" fill="#43a047" opacity="0.4" transform="rotate(-10 235 175)"/>
+  <!-- Small dot accent bottom right -->
+  <circle cx="356" cy="356" r="28" fill="#1b5e20"/>
+  <text x="356" y="365" text-anchor="middle" font-size="28" fill="#81c784">+</text>
+</svg>
